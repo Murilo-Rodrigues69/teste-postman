@@ -1,0 +1,194 @@
+{
+  "info": {
+    "_postman_id": "1e66f6a5-6c39-4b96-b860-6c2f014c2c1a",
+    "name": "Teste API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Parte 1 - Divisao valida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor1\": 10,\n  \"valor2\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calculadora/divisao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculadora",
+            "divisao"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parte 1 - Divisao por zero",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor1\": 10,\n  \"valor2\": 0\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calculadora/divisao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculadora",
+            "divisao"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parte 1 - Multiplicacao",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"valor1\": 6,\n  \"valor2\": 7\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/calculadora/multiplicacao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "calculadora",
+            "multiplicacao"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parte 2 - Parametro invalido em /usuarios",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria.silva@example.com\",\n  \"idade\": 29\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/usuarios?perfil=admin",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios"
+          ],
+          "query": [
+            {
+              "key": "perfil",
+              "value": "admin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parte 2 - DELETE /usuarios",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "usuarios"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parte 3 - GET /produtos?categoria=vestuario",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/produtos?categoria=vestuario",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos"
+          ],
+          "query": [
+            {
+              "key": "categoria",
+              "value": "vestuario"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parte 3 - GET /produtos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/produtos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "produtos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Parte 4 - GET /status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "status"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
